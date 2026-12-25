@@ -1,0 +1,121 @@
+name: Firmware bauen
+
+# Jeder Push nach main baut die Firmware.
+# Steigt die Nummer in VERSION (kein Tag v<VERSION> vorhanden), entsteht ein GitHub Release
+# mit allen Firmware-Dateien. Panels holen Updates direkt aus dem neuesten Release.
+# GitHub Pages (https://kirakodo.github.io/KiraAMO/) spiegelt das neueste Release für den Loader
+# (der Browser darf Release-Dateien nicht direkt laden) und liefert Skript, Stil und Installer.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version bestimmen
+        run: |
+          BASE=$(grep -oE '[0-9]+\.[0-9]+\.[0-9]+' VERSION)
+          echo "BASE=$BASE" >> "$GITHUB_ENV"
+          if [ "$GITHUB_REF" = "refs/heads/main" ] && ! gh release view "v$BASE" >/dev/null 2>&1; then
+            echo "RELEASE=1" >> "$GITHUB_ENV"
+            echo "KW_VERSION=$BASE" >> "$GITHUB_ENV"
+          else
+            echo "RELEASE=0" >> "$GITHUB_ENV"
+            echo "KW_VERSION=${BASE}-dev.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/pip
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: PlatformIO installieren
+        run: pip install -U platformio
+
+      - name: Firmware kompilieren
+        working-directory: firmware
+        run: pio run -e amoled-175
+
+      - name: Firmware-Dateien zusammenstellen
+        run: tools/package.sh "$KW_VERSION"
+
+      - name: GitHub Release erstellen
+        if: env.RELEASE == '1'
+        run: |
+          gh release create "v$BASE" dist/release/* \
+            --title "KiraAMO $BASE" --target "$GITHUB_SHA" \
+            --notes "Firmware $BASE für das runde ESP32-S3-AMOLED 1,75\". Installation: https://devsven.de/Key/ESPAMO – eingerichtete Panels aktualisieren sich automatisch."
+
+      - name: Neuestes Release für GitHub Pages spiegeln
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p dist/pages/firmware
+          if gh release view >/dev/null 2>&1; then
+            gh release download --pattern '*' --dir dist/pages/firmware --clobber
+          else
+            cp dist/release/* dist/pages/firmware/
+          fi
+          ls -la dist/pages/firmware
+          # Alle Releases für die Versionsauswahl im Loader: firmware/v/<version>/ + firmware/versionen.json
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" \
+            --jq '[.[] | select(.draft|not) | select(.prerelease|not) | {version: (.tag_name|ltrimstr("v")), tag: .tag_name, datum: .published_at[0:10]}]' > /tmp/rel.json
+          python3 - <<'PY'
+          import json, subprocess, os
+          rel = json.load(open('/tmp/rel.json'))
+          ok = []
+          for r in rel:
+              d = f"dist/pages/firmware/v/{r['version']}"
+              os.makedirs(d, exist_ok=True)
+              if subprocess.run(['gh', 'release', 'download', r['tag'], '--pattern', '*', '--dir', d, '--clobber']).returncode == 0 and os.path.exists(d + '/manifest.json'):
+                  ok.append({'version': r['version'], 'datum': r['datum']})
+          json.dump(ok, open('dist/pages/firmware/versionen.json', 'w'), indent=1)
+          print(len(ok), 'Versionen')
+          PY
+          du -sh dist/pages
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KeyLink-ESPAMO-${{ env.KW_VERSION }}
+          path: dist/keylink
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist/pages
+
+  pages:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
