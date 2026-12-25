@@ -475,7 +475,7 @@
 		if (!s || !s.offen()) throw new Error('Erst mit dem Panel verbinden (oben), das Panel spricht mit der Bridge.');
 		if (!st.p.ip) throw new Error('Bitte die IP-Adresse der Bridge eintragen (steht in der Hue-App unter Einstellungen → Bridges).');
 		const http = async (methode, url, body = '') => {
-			const r = await s.senden({ cmd: 'http', methode, url, body }, ['http'], 12000).catch((e) => { throw /Unbekannter Befehl/.test(e.message) ? new Error('Dafür braucht das Panel Firmware 0.8.0 oder neuer (Konfigurator → Jetzt updaten).') : e; });
+			const r = await s.senden({ cmd: 'http', methode, url, body }, ['http'], 12000).catch((e) => { throw /Unbekannter Befehl/.test(e.message) ? new Error('Dafür braucht das Panel eine neuere Firmware (Konfigurator → Jetzt updaten).') : e; });
 			if (r.status <= 0) throw new Error('Bridge unter ' + st.p.ip + ' nicht erreichbar.');
 			return JSON.parse(r.body || 'null');
 		};

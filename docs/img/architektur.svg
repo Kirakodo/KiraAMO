@@ -30,8 +30,8 @@
   <rect x="484" y="262" width="68" height="56" rx="8" fill="#1c2029"/><circle cx="502" cy="282" r="8" fill="#8a919c"/>
   <rect x="408" y="326" width="144" height="56" rx="8" fill="#1c2029"/><text x="420" y="361" font-size="20" fill="#e8eaed">21,5 °C</text>
   <rect x="408" y="390" width="144" height="64" rx="8" fill="#1c2029"/><polyline points="416,440 436,428 456,434 476,416 496,420 516,404 544,410" fill="none" stroke="#f5a623" stroke-width="2"/>
-  <text x="480" y="486" font-size="15" font-weight="700" text-anchor="middle" fill="#e8eaed">WT32-SC01</text>
-  <text x="480" y="504" font-size="11" text-anchor="middle" fill="#8a919c">ESP32 · 320×480 · Touch</text>
+  <text x="480" y="486" font-size="15" font-weight="700" text-anchor="middle" fill="#e8eaed">AMOLED 1,75″ rund</text>
+  <text x="480" y="504" font-size="11" text-anchor="middle" fill="#8a919c">ESP32-S3 · 466×466 · Touch</text>
 
   <!-- HA -->
   <rect x="668" y="214" width="260" height="138" rx="12" fill="#fff" stroke="#18bcf2" stroke-width="2"/>

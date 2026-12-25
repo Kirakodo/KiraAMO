@@ -35,7 +35,7 @@ echo kw_kopf();
 	<ul class="small">
 		<li><strong>Eigenes Dashboard je Panel</strong>, Adresse = Panel-Name. In der Seitenleiste ausblenden, dann stört es am PC nicht.</li>
 		<li><strong>Ansicht „Abschnitte“</strong> mit <code>max_columns: 1</code>. Breite je Karte über „Layout“ → Spalten: 6 = halbe Breite, 12 = volle Breite.</li>
-		<li><strong>Höchstens 6–8 Kacheln pro Ansicht</strong> (hochkant 2 Spalten, quer 3), dann muss man nicht scrollen. Lieber mehr Ansichten, eine pro Raum oder Thema.</li>
+		<li><strong>Höchstens 6–8 Kacheln pro Ansicht</strong> (2 Spalten passen am besten auf das runde Display), dann muss man nicht scrollen. Lieber mehr Ansichten, eine pro Raum oder Thema.</li>
 		<li><strong>Kurze Namen</strong> (bis ca. 14 Zeichen): „Küche“ statt „Küche Deckenlampe“.</li>
 		<li><strong>Startseite</strong>: Uhr, Wetter und die 4 wichtigsten Schalter. Mit „Zur Startseite nach Sek.“ im Konfigurator springt das Panel dorthin zurück.</li>
 		<li><strong>Nur zeigen, was wichtig ist</strong>: Sichtbarkeit nutzen, z. B. „Fenster offen“ nur, wenn es offen ist.</li>

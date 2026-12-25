@@ -18,7 +18,7 @@ echo kw_kopf();
 		<li><em>Gerät prüfen</em> klicken und den Anschluss wählen (meist „USB JTAG/serial debug unit“). Chip und Flash werden erkannt, die passende Firmware wird ausgewählt.</li>
 		<li>Firmware wählen (<em>Home Assistant</em> oder <em>Standard ohne HA</em>), <em>Installieren</em> klicken und warten, bis „Fertig“ erscheint. Danach bei <em>Panel einrichten</em> weitermachen.</li>
 	</ol>
-	<details class="small mb-3"><summary>Panel wird nicht gefunden oder „Prüfe das Gerät“ schlägt fehl?</summary>
+	<details class="small mb-3"><summary>Panel wird nicht gefunden oder „Gerät prüfen“ schlägt fehl?</summary>
 		<ol class="mt-2 mb-0">
 			<li>USB-Kabel abziehen (und Akku trennen, falls angeschlossen).</li>
 			<li>Taste <strong>BOOT</strong> gedrückt halten, USB-Kabel einstecken, dann loslassen. Das Display bleibt dunkel.</li>
