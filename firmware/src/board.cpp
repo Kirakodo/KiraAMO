@@ -1,5 +1,6 @@
 // Rundes ESP32-S3 Touch-AMOLED 1,75" (466x466): CO5300 (QSPI) + CST9217 (I2C) + AXP2101 (Akku), Anbindung an LVGL 9.
-// Pins und Startbefehle wie im Beispielcode zum baugleichen Waveshare ESP32-S3-Touch-AMOLED-1.75.
+// Pins und Startbefehle wie im Beispielcode zum Waveshare ESP32-S3-Touch-AMOLED-1.75,
+// Bild und Touch auf dem wottzentic-Display (Amazon B0HR99TYML) getestet.
 // LovyanGFX wird nur zum Dekodieren von JPEG/PNG benutzt.
 #include "kw.h"
 #include <Wire.h>
