@@ -10,8 +10,8 @@ Beides steckt in derselben Firmware, umschalten geht jederzeit im Konfigurator.
 
 Schwesterprojekt für das eckige WT32-SC01: [KiraWT32](https://github.com/Kirakodo/KiraWT32).
 
-**Stand:** Alles ist gebaut, aber **noch nicht auf dem echten Gerät getestet**. Annahme: Das Display
-([wottzentic, Amazon B0HR99TYML](https://www.amazon.de/dp/B0HR99TYML)) ist baugleich mit dem Waveshare ESP32-S3-Touch-AMOLED-1.75.
+**Stand:** Version 0.1.0 ist **auf dem echten Display getestet**, Bild und Touch funktionieren (Januar 2027).
+Gerät: [wottzentic, Amazon B0HR99TYML](https://www.amazon.de/dp/B0HR99TYML), Pinbelegung wie beim Waveshare ESP32-S3-Touch-AMOLED-1.75.
 
 **Installieren und einrichten im Browser (Chrome/Edge, USB): https://devsven.de/Key/ESPAMO**
 
